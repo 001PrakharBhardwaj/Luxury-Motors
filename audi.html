@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Audi RS7 Sportback | Luxury Motors</title>
+    <meta name="description" content="Certified Pre-Owned 2023 Audi RS7 Sportback. View details, features, and schedule a viewing." />
+    <link rel="icon" href="favicon.ico" />
+    <link rel="stylesheet" href="styles.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --detail-bg: #0d0e10;
+            --detail-card: #191b1f;
+            --detail-text-muted: #999;
+            --detail-gold-text: #f6d58a;
+            --detail-button: #ffe066;
+            --detail-border: #23242a;
+        }
+        body { background: var(--detail-bg) !important; }
+        .detail-header-bar { background: var(--detail-bg); padding: 20px 0; border-bottom: 1px solid var(--detail-border); }
+        .detail-header-inner { display: flex; justify-content: space-between; align-items: center; }
+        .back-link { color: var(--detail-gold-text); text-decoration: none; font-size: 0.95rem; font-weight: 500; }
+        .back-link:hover { color: #fff; }
+        .car-details-top h1 { font-family: 'Poppins', serif; font-size: 2.5rem; font-weight: 600; color: var(--detail-gold-text); margin: 15px 0 5px 0; }
+        .car-sub-details { color: var(--detail-text-muted); font-size: 1.05rem; font-weight: 400; margin-bottom: 30px; }
+        .featured-badge-top { background: var(--detail-button); color: #111; font-size: 0.9rem; font-weight: 600; padding: 6px 16px; border-radius: 6px; text-transform: uppercase; }
+        .detail-content-grid { display: grid; grid-template-columns: 1fr; gap: 30px; padding: 30px 0; align-items: flex-start; }
+        @media (min-width: 992px) { .detail-content-grid { grid-template-columns: 2.2fr 1fr; } }
+        .image-price-container { border-radius: 12px; overflow: hidden; box-shadow: 0 5px 20px rgba(0,0,0,0.4); position: relative; }
+        .image-price-container img { width: 100%; display: block; border-radius: 12px; }
+        .info-panel { display: flex; flex-direction: column; gap: 30px; }
+        .info-panel > div { background: var(--detail-card); border: 1px solid var(--detail-border); border-radius: 12px; padding: 30px; }
+        .price-card h2 { font-family: 'Poppins', serif; font-size: 2.5rem; font-weight: 700; color: var(--detail-gold-text); margin: 0 0 5px 0; line-height: 1; }
+        .price-card .financing-text { color: var(--detail-text-muted); font-size: 0.95rem; margin-bottom: 25px; }
+        .price-card .test-drive-btn { display: block; width: 100%; background: var(--detail-button); color: #111; padding: 12px 0; border-radius: 6px; font-weight: 600; text-decoration: none; font-size: 1rem; margin-bottom: 12px; text-align: center; transition: all 0.2s; }
+        .price-card .test-drive-btn:hover { box-shadow: 0 5px 15px rgba(255, 224, 102, 0.4); }
+        .price-card .request-info-btn { display: block; width: 100%; background: transparent; color: #fff; border: 1px solid var(--detail-border); padding: 12px 0; border-radius: 6px; font-weight: 600; text-decoration: none; text-align: center; }
+        .price-card .request-info-btn:hover { background: rgba(255, 255, 255, 0.05); }
+        .specialist-card h3 { font-size: 1.1rem; color: #fff; margin: 0 0 15px 0; font-weight: 600; }
+        .contact-detail-row { display: flex; align-items: center; gap: 10px; color: #fff; margin-bottom: 10px; font-size: 1rem; }
+        .contact-detail-row .icon { color: var(--detail-gold-text); font-size: 1.1em; }
+        .specialist-card .availability { margin-top: 20px; color: var(--detail-text-muted); font-size: 0.9rem; line-height: 1.5; }
+        .financing-card h3 { font-size: 1.1rem; color: #fff; margin: 0 0 20px 0; font-weight: 600; }
+        .financing-detail-row { display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 1rem; }
+        .financing-label { color: var(--detail-text-muted); }
+        .financing-value { color: #fff; font-weight: 600; }
+        .financing-card .get-approved-btn { margin-top: 20px; display: block; width: 100%; background: var(--detail-border); color: var(--detail-gold-text); padding: 12px 0; border-radius: 6px; font-weight: 600; text-decoration: none; text-align: center; }
+        .lower-specs-container { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 30px; }
+        .lower-specs-container h2 { font-family: 'Poppins', serif; font-size: 1.8rem; font-weight: 600; color: #fff; margin: 0 0 20px 0; border-bottom: 2px solid var(--detail-border); padding-bottom: 10px; }
+        .highlight-specs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 20px; }
+        .highlight-spec-item { background: var(--detail-card); border: 1px solid var(--detail-border); border-radius: 8px; padding: 20px; text-align: center; }
+        .highlight-spec-item .icon { font-size: 2.2rem; color: var(--detail-gold-text); margin-bottom: 10px; }
+        .highlight-spec-item .label { color: var(--detail-text-muted); font-size: 0.9rem; margin-bottom: 5px; }
+        .highlight-spec-item .value { color: #fff; font-size: 1.2rem; font-weight: 600; font-family: 'Poppins', serif; }
+        .vehicle-details-card { background: var(--detail-card); border: 1px solid var(--detail-border); border-radius: 12px; padding: 30px; }
+        .details-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px 30px; }
+        .detail-row-item { display: flex; justify-content: space-between; align-items: center; padding: 5px 0; }
+        .detail-label { color: var(--detail-text-muted); font-size: 0.95rem; }
+        .detail-value { color: #fff; font-weight: 600; font-size: 1rem; }
+        .service-full-row { grid-column: 1 / -1; text-align: center; padding-top: 10px; }
+        .service-full-row a { color: var(--detail-gold-text); text-decoration: none; font-weight: 600; }
+        .service-full-row .warranty-value { color: #4CAF50; font-weight: 700; }
+        .details-grid h2 { grid-column: 1 / -1; font-size: 1.5rem; color: #fff; margin: 0; }
+    </style>
+</head>
+<body>
+    <header class="header" role="banner">
+        <div class="container inner">
+            <div class="logo">LUXURY MOTORS</div>
+            <nav class="nav" role="navigation" aria-label="Main">
+                <a href="index.html">Home</a>
+                <a href="inventory.html" class="active">Inventory</a>
+                <a href="index.html#services">Services</a>
+                <a href="index.html#about">About</a>
+                <a href="index.html#contact">Contact</a>
+            </nav>
+            <a class="button" href="index.html#contact">Schedule Viewing</a>
+        </div>
+    </header>
+    <main>
+        <section class="detail-header-bar" role="region" aria-label="Vehicle Header">
+            <div class="container detail-header-inner">
+                <div class="car-info-block">
+                    <a href="inventory.html" class="back-link">← Back to Inventory</a>
+                    <div class="car-details-top">
+                        <h1>Audi RS7 Sportback</h1>
+                        <p class="car-sub-details">2023 • 6,200 miles</p>
+                    </div>
+                </div>
+                <div class="featured-badge-top">New Arrival</div>
+            </div>
+        </section>
+        <section class="container detail-content-grid">
+            <div>
+                <div class="image-price-container">
+                    <img src="https://media.istockphoto.com/id/458352741/photo/audi-rs7-quattro.jpg?s=612x612&w=0&k=20&c=wpAKS-ejgWUNJVVOXTNlPggc1nf3ndNyfwW2vzU3_14=" alt="2023 Audi RS7 Sportback Showroom">
+                </div>
+                <div class="lower-specs-container">
+                    <h2>Key Specifications</h2>
+                    <div class="highlight-specs-grid">
+                        <div class="highlight-spec-item">
+                            <div class="icon">⚙️</div>
+                            <div class="label">Engine</div>
+                            <div class="value">4.0L Twin-Turbo V8</div>
+                        </div>
+                        <div class="highlight-spec-item">
+                            <div class="icon">⚡</div>
+                            <div class="label">Power</div>
+                            <div class="value">591 HP</div>
+                        </div>
+                        <div class="highlight-spec-item">
+                            <div class="icon">💨</div>
+                            <div class="label">0-100 km/h</div>
+                            <div class="value">3.6 seconds</div>
+                        </div>
+                        <div class="highlight-spec-item">
+                            <div class="icon">🔝</div>
+                            <div class="label">Top Speed</div>
+                            <div class="value">250 km/h (limited)</div>
+                        </div>
+                    </div>
+                    <div class="vehicle-details-card">
+                        <h2>Vehicle Details</h2>
+                        <div class="details-grid">
+                            <div class="detail-row-item">
+                                <span class="detail-label">VIN Number</span>
+                                <span class="detail-value">WAUZZZ4G7GN123456</span>
+                            </div>
+                            <div class="detail-row-item">
+                                <span class="detail-label">Torque</span>
+                                <span class="detail-value">800 Nm</span>
+                            </div>
+                            <div class="detail-row-item">
+                                <span class="detail-label">Transmission</span>
+                                <span class="detail-value">8-Speed Tiptronic</span>
+                            </div>
+                            <div class="detail-row-item">
+                                <span class="detail-label">Fuel Type</span>
+                                <span class="detail-value">Premium</span>
+                            </div>
+                            <div class="detail-row-item">
+                                <span class="detail-label">Drive Type</span>
+                                <span class="detail-value">Quattro AWD</span>
+                            </div>
+                            <div class="detail-row-item">
+                                <span class="detail-label">Previous Owners</span>
+                                <span class="detail-value">1</span>
+                            </div>
+                            <div class="detail-row-item">
+                                <span class="detail-label">Exterior Color</span>
+                                <span class="detail-value">Nardo Grey</span>
+                            </div>
+                            <div class="detail-row-item">
+                                <span class="detail-label">Service History</span>
+                                <span class="detail-value">Full Audi Service History</span>
+                            </div>
+                            <div class="detail-row-item">
+                                <span class="detail-label">Interior Color</span>
+                                <span class="detail-value">Black Leather</span>
+                            </div>
+                            <div class="detail-row-item">
+                                <span class="detail-label">Warranty</span>
+                                <span class="detail-value warranty-value">Certified Pre-Owned Warranty</span>
+                            </div>
+                            <div class="service-full-row">
+                                <a href="#">VIEW WARRANTY CERTIFICATE →</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="info-panel">
+                <div class="price-card">
+                    <h2>₹2,21,39,900</h2>
+                    <p class="financing-text">Financing Available</p>
+                    <a href="index.html#contact" class="test-drive-btn">Schedule Test Drive</a>
+                    <a href="index.html#contact" class="request-info-btn">Request Information</a>
+                </div>
+                <div class="financing-card">
+                    <h3>Financing Options</h3>
+                    <div class="financing-detail-row">
+                        <span class="financing-label">Monthly Payment</span>
+                        <span class="financing-value">From ₹1,79,900</span>
+                    </div>
+                    <div class="financing-detail-row">
+                        <span class="financing-label">APR</span>
+                        <span class="financing-value">4.5% - 8.2%</span>
+                    </div>
+                    <div class="financing-detail-row">
+                        <span class="financing-label">Term</span>
+                        <span class="financing-value">Up to 84 months</span>
+                    </div>
+                    <a href="index.html#contact" class="get-approved-btn">Get Pre-Approved</a>
+                </div>
+                <div class="specialist-card">
+                    <h3>Contact Our Specialist</h3>
+                    <div class="contact-detail-row">
+                        <span class="icon">📞</span>
+                        <p>+91 98574 24362</p>
+                    </div>
+                    <div class="contact-detail-row">
+                        <span class="icon">📧</span>
+                        <p>sales@luxurycars.com</p>
+                    </div>
+                    <p class="availability">Our certified specialists are available Monday-Saturday, 9 AM - 7 PM</p>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer class="footer">
+        <div class="container">
+            <div class="cols">
+                <div>
+                    <div class="logo">LUXURY MOTORS</div>
+                    <p class="text-muted">Your premier destination for certified pre-owned luxury vehicles. Excellence in every detail.</p>
+                </div>
+                <div>
+                    <h4>Inventory</h4>
+                    <p class="text-muted">Porsche • Mercedes • BMW • Audi • Bentley</p>
+                </div>
+                <div>
+                    <h4>Services</h4>
+                    <p class="text-muted">Inspection • Financing • Warranty • Concierge</p>
+                </div>
+                <div>
+                    <h4>Contact</h4>
+                    <p class="text-muted">info@luxurymotors.com</p>
+                    <p class="text-muted">+91 98574 24362</p>
+                </div>
+            </div>
+            <div style="border-top:1px solid rgba(255,255,255,0.04); margin-top:20px; padding-top:18px; margin-bottom:18px;">
+                <p class="center text-muted" style="margin:0">© 2024 Luxury Motors. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

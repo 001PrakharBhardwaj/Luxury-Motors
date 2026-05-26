@@ -1,0 +1,266 @@
+<!doctype html> 
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Luxury Motors - Static HTML/CSS</title>
+    <meta name="description" content="Converted static frontend (HTML + CSS) of the Luxury Motors project." />
+
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+    <header class="header" role="banner">
+        <div class="container inner">
+            <div class="logo">LUXURY MOTORS</div>
+            <nav class="nav" role="navigation" aria-label="Main">
+                <a href="#inventory">Inventory</a>
+                <a href="#services">Services</a>
+                <a href="#about">About</a>
+                <a href="#contact">Contact</a>
+            </nav>
+            <a class="button" href="#contact">Schedule Meeting</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- HERO (Matched to desired layout) -->
+        <section class="hero" role="region" aria-label="Hero">
+            <div class="bg"><img src="https://s1.dmcdn.net/v/Pf5Xa1X-59WMhh-24/x1080" alt="Hero car image"></div>
+            <div class="overlay"></div>
+            <div class="content container">
+                <div class="left">
+                    <!-- Updated heading structure for exact line break -->
+                    <h1 class="hero-title-2">Premium Luxury<br/>Vehicles</h1>
+                    <p class="lead-2">Discover our curated collection of the world's finest pre-owned luxury automobiles. Each vehicle undergoes rigorous inspection to ensure uncompromising quality.Our commitment to white-glove service ensures a seamless acquisition experience from initial consultation to final delivery.</p>
+                    <div class="actions-2">
+                        <a class="button-2" href="#inventory">View Inventory</a>
+                        <a class="button-outline-2" href="#contact">Book Consultation</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="scroll-indicator" aria-hidden="true">
+                <div class="wheel"><div class="dot"></div></div>
+            </div>
+        </section>
+
+        <!-- Inventory -->
+        <section id="inventory" class="section" aria-labelledby="inventory-title">
+            <div class="container">
+                <div class="section-title center">
+                    <h2 id="inventory-title" style="font-family:'Poppins',serif;font-size:3.2rem;font-weight:700;background:linear-gradient(90deg,#fff 0%,#d4af37 40%,#f6d58a 100%);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;color:#d4af37;letter-spacing:1px;text-align:center;margin-bottom:10px;">Featured <span style="color:#d4af37;background:linear-gradient(90deg,#d4af37 20%,#f6d58a 80%);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;">Collection</span></h2>
+                    <p class="lead-center" style="color:#e6d8b4;max-width:60ch;margin:0 auto 44px auto;font-size:1.25rem;font-family:'Inter',Arial,sans-serif;font-weight:400;text-align:center;">Hand-picked premium vehicles from the world's most prestigious brands. Each car represents the pinnacle of automotive excellence.</p>
+                </div>
+                <div class="grid cols-3 inventory-grid">
+                    <article class="card inventory-card">
+                        <div class="imgwrap"><img src="https://4kwallpapers.com/images/wallpapers/topcar-porsche-911-turbo-s-stinger-gtr-carbon-edition-2022-3840x2160-8122.jpg" alt="Porsche 911 Turbo S"></div>
+                        <div class="inventory-card-content">
+                            <div class="inventory-card-header">
+                                <span class="inventory-title">Porsche 911 Turbo S</span>
+                                <span class="inventory-year">2023</span>
+                            </div>
+                            <div class="inventory-price">₹1,87,89,900</div>
+                            <div class="inventory-specs">
+                                <div><span class="spec-label">Mileage</span><span class="spec-value">18.3kmpl</span></div>
+                                <div><span class="spec-label">Fuel</span><span class="spec-value">Premium</span></div>
+                                <div><span class="spec-label">Transmission</span><span class="spec-value">PDK</span></div>
+                                <div><span class="spec-label">⏱</span><span class="spec-value">43,000 km </span></div>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="card inventory-card">
+                        <div class="imgwrap"><img src="https://images7.alphacoders.com/102/1020989.jpg" alt="BMW M4 Competition"></div>
+                        <div class="inventory-card-content">
+                            <div class="inventory-card-header">
+                                <span class="inventory-title">BMW M4 Competition</span>
+                                <span class="inventory-year">2022</span>
+                            </div>
+                            <div class="inventory-price">₹73,29,500</div>
+                            <div class="inventory-specs">
+                                <div><span class="spec-label">Mileage</span><span class="spec-value">21.7 kmpl</span></div>
+                                <div><span class="spec-label">Fuel</span><span class="spec-value">Premium</span></div>
+                                <div><span class="spec-label">Transmission</span><span class="spec-value">8-Speed Auto</span></div>
+                                <div><span class="spec-label">⏱</span><span class="spec-value">32,090 km </span></div>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="card inventory-card">
+                        <div class="imgwrap"><img src="https://images.unsplash.com/photo-1614200179396-2bdb77ebf81b?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8ZmVycmFyaSUyMGY4fGVufDB8fDB8fHww" alt="Ferrari F8 Tributo"></div>
+                        <div class="inventory-card-content">
+                            <div class="inventory-card-header">
+                                <span class="inventory-title">Ferrari F8 Tributo</span>
+                                <span class="inventory-year">2021</span>
+                            </div>
+                            <div class="inventory-price">₹3,23,29,000</div>
+                            <div class="inventory-specs">
+                                <div><span class="spec-label">Mileage</span><span class="spec-value">25.3 kmpl</span></div>
+                                <div><span class="spec-label">Fuel</span><span class="spec-value">Premium</span></div>
+                                <div><span class="spec-label">Transmission</span><span class="spec-value">7-Speed DCT</span></div>
+                                <div><span class="spec-label">⏱</span><span class="spec-value">2,860 km </span></div>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+               <section id="inventory" class="section" aria-labelledby="inventory-title">
+    <div class="container">
+        <div class="inventory-btn-row">
+            <a href="inventory.html" class="inventory-btn">View Full Inventory</a>
+        </div>
+    </div>
+</section>
+
+        <!-- About -->
+        <section id="about" class="section" aria-labelledby="about-title">
+            <div class="container about-grid">
+                <div>
+                    <h2 id="about-title">
+                        <span class="gold">25 Years</span> of Excellence
+                    </h2>
+                    <p class="lead">
+                        Since 1999, Luxury Motors has been the premier destination for discerning clients seeking the finest pre-owned luxury automobiles. 
+                        Our commitment to excellence has made us the trusted choice for luxury car enthusiasts worldwide.
+                    </p>
+                    <p class="lead">
+                        Every vehicle in our collection undergoes a comprehensive 200-point inspection by certified technicians, ensuring that you receive nothing but perfection.
+                    </p>
+                    <div class="stats">
+                        <div class="stat"><div class="num">5000+</div><div class="text-muted">Vehicles Sold</div></div>
+                        <div class="stat"><div class="num">98%</div><div class="text-muted">Client Satisfaction</div></div>
+                        <div class="stat"><div class="num">25</div><div class="text-muted">Years Experience</div></div>
+                    </div>
+                </div>
+                <div>
+                    <div class="promise-card">
+                        <h3>Our Promise</h3>
+                        <ul>
+                            <li>Certified Pre-Owned Guarantee</li>
+                            <li>Comprehensive Vehicle History</li>
+                            <li>Extended Warranty Options</li>
+                            <li>White-Glove Delivery Service</li>
+                            <li>Lifetime Customer Support</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Why choose us -->
+        <section class="section" aria-labelledby="why-title">
+            <div class="container">
+                <div class="section-title center">
+                    <h2 id="why-title">Why Choose <span class="gold" style="font-size:3rem; background: linear-gradient(90deg, #d4af37 20%, #f6d58a 80%); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; color: #d4af37;">Luxury Motors</span></h2>
+                    <p class="lead-center">Experience the difference that sets us apart in the luxury automotive industry.</p>
+                </div>
+                <div class="center-grid">
+                    <div class="card"><div style="font-size:36px; margin-bottom:10px;">🏆</div><h3 class="gold-card">Award-Winning Service</h3><p class="text-muted">Recognized as 'Luxury Dealer of the Year' for three consecutive years by Auto Excellence Awards.</p></div>
+                    <div class="card"><div style="font-size:36px; margin-bottom:10px;">🔒</div><h3 class="gold-card">Certified Pre-Owned</h3><p class="text-muted">Every vehicle undergoes our rigorous 200-point inspection and comes with detailed history reports.</p></div>
+                    <div class="card"><div style="font-size:36px; margin-bottom:10px;">🚗</div><h3 class="gold-card">Exclusive Inventory</h3><p class="text-muted">Access to rare and limited-edition luxury vehicles not available at traditional dealerships.</p></div>
+                    <div class="card"><div style="font-size:36px; margin-bottom:10px;">🛡️</div><h3 class="gold-card">Comprehensive Warranty</h3><p class="text-muted">Extended warranty options up to 8 years with coverage through premium service networks.</p></div>
+                    <div class="card"><div style="font-size:36px; margin-bottom:10px;">🤝</div><h3 class="gold-card">Personal Concierge</h3><p class="text-muted">Dedicated luxury vehicle specialists to guide you through every step of your purchase.</p></div>
+                    <div class="card"><div style="font-size:36px; margin-bottom:10px;">⚡</div><h3 class="gold-card">Express Delivery</h3><p class="text-muted">White-glove delivery service to your home or office within 48 hours of purchase completion.</p></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services -->
+        <section id="services" class="section" aria-labelledby="services-title">
+            <div class="container">
+                <div>
+                    <h2 class="services-title" id="services-title">Premium <span style="color:#d4af37; background: linear-gradient(90deg, #d4af37 20%, #f6d58a 80%); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Services</span></h2>
+                    <p class="services-lead">Experience unparalleled service excellence throughout your luxury vehicle journey.</p>
+                </div>
+                <div class="center-grid services-grid" id="services-grid">
+                    <!-- Service cards will be rendered here by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Luxury contact module (from search.html) -->
+        <section id="contact" class="section" aria-labelledby="contact-title">
+            <div class="header-content">
+                <h1>Get In Touch</h1>
+                <p>Ready to experience luxury? Our dedicated team is here to assist you in finding your perfect vehicle.</p>
+            </div>
+            <div class="contact-wrapper">
+                <form class="contact-form-card">
+                  <h2 style="color: #fff;">Send us a Message</h2>
+                        <div class="input-group-inline">
+                        <div class="input-field-wrapper">
+                            <label for="first-name" class="visually-hidden">First Name</label>
+                            <input type="text" id="first-name" placeholder="First Name" required>
+                        </div>
+                        <div class="input-field-wrapper">
+                            <label for="last-name" class="visually-hidden">Last Name</label>
+                            <input type="text" id="last-name" placeholder="Last Name" required>
+                        </div>
+                    </div>
+                    <div class="input-field-wrapper">
+                        <label for="email" class="visually-hidden">Email Address</label>
+                        <input type="email" id="email" placeholder="Email Address" required>
+                    </div>
+                    <div class="input-field-wrapper">
+                        <label for="phone" class="visually-hidden">Phone Number</label>
+                        <input type="tel" id="phone" placeholder="Phone Number">
+                    </div>
+                    <div class="input-field-wrapper">
+                        <label for="message" class="visually-hidden">Your Ideal Vehicle</label>
+                        <textarea id="message" rows="4" placeholder="Tell us about your ideal luxury vehicle..."></textarea>
+                    </div>
+                    <button type="submit" class="send-message-btn">Send Message</button>
+                </form>
+                <div class="info-container">
+                    <div class="info-card location-card">
+                        <h3>Showroom Location</h3>
+                        <p>134 Pace City-1 , Sector 37 </p>
+                        <p>Gurugram, Haryana 122004</p>
+                        <p>India</p>
+                    </div>
+                    <div class="info-card contact-details-card">
+                        <h3>Contact Information</h3>
+                        <div class="detail-row">
+                            <span class="icon">📞</span>
+                            <p>+91 98574 24362</p>
+                        </div>
+                        <div class="detail-row">
+                            <span class="icon">📧</span>
+                            <p>sales@luxurymotors.com</p>
+                        </div>
+                        <div class="detail-row">
+                            <span class="icon">⏰</span>
+                            <p>Mon-Sat: 9AM-7PM, Sun: 11AM-5PM</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="cols">
+                <div>
+                    <div class="logo">LUXURY MOTORS</div>
+                    <p class="text-muted">Your premier destination for certified pre-owned luxury vehicles. Excellence in every detail.</p>
+                </div>
+                <div>
+                    <h4>Inventory</h4>
+                    <p class="text-muted">Porsche • Mercedes • BMW • Audi • Bentley</p>
+                </div>
+                <div>
+                    <h4>Services</h4>
+                    <p class="text-muted">Inspection • Financing • Warranty • Concierge</p>
+                </div>
+                <div>
+                    <h4>Contact</h4>
+                    <p class="text-muted">info@luxurymotors.com</p>
+                    <p class="text-muted">+91 98574 24362</p>
+                </div>
+            </div>
+            <div style="border-top:1px solid rgba(255,255,255,0.04); margin-top:20px; padding-top:18px; margin-bottom:18px;">
+                <p class="center text-muted" style="margin:0">© 2024 Luxury Motors. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="services.js"></script>
+</body>
+</html>

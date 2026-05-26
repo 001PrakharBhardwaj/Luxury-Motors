@@ -1,0 +1,19 @@
+<main>
+    <section class="detail-header-bar">
+        <div class="container">
+            <h1>{{vehicle.brand}} {{vehicle.model}}</h1>
+            <p>{{vehicle.year}} • {{vehicle.mileage}}</p>
+        </div>
+    </section>
+
+    <section class="container">
+        <div class="image-price-container">
+            <img src="{{vehicle.image}}" alt="{{vehicle.brand}} {{vehicle.model}}">
+        </div>
+        <div>
+            <h2>Price: {{vehicle.priceDisplay}}</h2>
+            <p>Transmission: {{vehicle.transmission}}</p>
+            <p>Fuel: {{vehicle.fuel}}</p>
+        </div>
+    </section>
+</main>

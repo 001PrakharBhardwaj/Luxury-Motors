@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Luxury Motors - Inventory</title>
+  <meta name="description" content="Browse our premium collection of luxury vehicles." />
+  <link rel="icon" href="favicon.ico" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* Inventory page specific styles */
+    .inventory-header {
+      padding: 60px 0 30px;
+      text-align: center;
+    }
+    
+    .inventory-header h1 {
+      font-family: 'Poppins', serif;
+      font-size: 3.5rem;
+      font-weight: 700;
+      background: linear-gradient(90deg, #fff 0%, #d4af37 40%, #f6d58a 100%);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: #d4af37;
+      letter-spacing: 1px;
+      margin-bottom: 15px;
+    }
+    
+    .inventory-header p {
+      color: #e6d8b4;
+      max-width: 60ch;
+      margin: 0 auto;
+      font-size: 1.25rem;
+      font-family: 'Inter', Arial, sans-serif;
+      font-weight: 400;
+    }
+    
+    .filter-bar {
+      background: rgba(0,0,0,0.45);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px;
+      padding: 20px;
+      margin: 30px 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    
+    .filter-group {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    
+    .filter-label {
+      color: #d4af37;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    
+    .filter-select {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 8px;
+      padding: 8px 12px;
+      color: #fff;
+      font-family: 'Inter', Arial, sans-serif;
+    }
+    
+    .search-box {
+      display: flex;
+      gap: 10px;
+    }
+    
+    .search-input {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 8px;
+      padding: 8px 12px;
+      color: #fff;
+      width: 250px;
+      font-family: 'Inter', Arial, sans-serif;
+    }
+    
+    .search-btn {
+      background: linear-gradient(90deg, #d4af37 0%, #f6d58a 100%);
+      color: #222;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    
+    .search-btn:hover {
+      background: linear-gradient(90deg, #f6d58a 0%, #ffe066 100%);
+      transform: translateY(-2px);
+    }
+    
+    .inventory-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 30px;
+      margin: 40px 0;
+    }
+    
+    .inventory-card {
+      background: #101114;
+      border: 1.5px solid #23242a;
+      border-radius: 22px;
+      box-shadow: 0 8px 32px 0 rgba(0,0,0,0.22);
+      padding: 0;
+      overflow: hidden;
+      text-align: left;
+      position: relative;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    
+    .inventory-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+    }
+    
+    .inventory-card .imgwrap {
+      height: 220px;
+      border-radius: 22px 22px 0 0;
+      overflow: hidden;
+      background: #191a1e;
+    }
+    
+    .inventory-card .imgwrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+    
+    .inventory-card:hover .imgwrap img {
+      transform: scale(1.05);
+    }
+    
+    .featured-badge {
+      position: absolute;
+      top: 18px;
+      left: 24px;
+      background: #ffe066;
+      color: #222;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 6px 16px;
+      border-radius: 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.10);
+      display: inline-block;
+      letter-spacing: 0.5px;
+    }
+    
+    .new-badge {
+      position: absolute;
+      top: 18px;
+      left: 24px;
+      background: #4CAF50;
+      color: #fff;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 6px 16px;
+      border-radius: 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.10);
+      display: inline-block;
+      letter-spacing: 0.5px;
+    }
+    
+    .inventory-card-content {
+      padding: 20px;
+    }
+    
+    .inventory-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 10px;
+    }
+    
+    .inventory-title {
+      font-family: 'Poppins', serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: 0.1px;
+      margin-bottom: 0;
+    }
+    
+    .inventory-year {
+      font-size: 1rem;
+      color: #b9b9b9;
+      font-weight: 500;
+      margin-left: 10px;
+    }
+    
+    .inventory-price {
+      font-size: 1.8rem;
+      font-family: 'Poppins', serif;
+      font-weight: 700;
+      color: #ffe066;
+      margin-bottom: 15px;
+      margin-top: 2px;
+      letter-spacing: 0.2px;
+    }
+    
+    .inventory-specs {
+      display: flex;
+      gap: 20px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+    
+    .inventory-specs > div {
+      min-width: 80px;
+    }
+    
+    .spec-label {
+      color: #b9b9b9;
+      font-size: 0.9rem;
+      font-family: 'Inter', Arial, sans-serif;
+      font-weight: 400;
+    }
+    
+    .spec-value {
+      color: #fff;
+      font-size: 1rem;
+      font-family: 'Poppins', serif;
+      font-weight: 700;
+      margin-top: 1px;
+      display: block;
+    }
+    
+    .spec-link {
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-end;
+      margin-top: 6px;
+    }
+    
+    .view-details {
+      color: #ffe066;
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 1rem;
+      font-family: 'Poppins', serif;
+      display: block;
+      margin-top: 0;
+      transition: color 0.3s ease;
+    }
+    
+    .view-details:hover {
+      color: #f6d58a;
+      text-decoration: underline;
+    }
+    
+    .pagination {
+      display: flex;
+      justify-content: center;
+      margin: 50px 0 30px;
+      gap: 10px;
+    }
+    
+    .pagination a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      background: rgba(0,0,0,0.45);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 8px;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+    
+    .pagination a:hover {
+      background: rgba(212,175,55,0.2);
+      border-color: rgba(212,175,55,0.5);
+    }
+    
+    .pagination a.active {
+      background: linear-gradient(90deg, #d4af37 0%, #f6d58a 100%);
+      color: #222;
+    }
+    
+    .pagination a.disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    
+    .pagination a.disabled:hover {
+      background: rgba(0,0,0,0.45);
+      border-color: rgba(255,255,255,0.08);
+    }
+    
+    .results-count {
+      text-align: center;
+      color: #e6d8b4;
+      margin-bottom: 20px;
+    }
+    
+    @media (max-width: 768px) {
+      .filter-bar {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      
+      .search-box {
+        width: 100%;
+      }
+      
+      .search-input {
+        width: 100%;
+      }
+      
+      .inventory-header h1 {
+        font-size: 2.5rem;
+      }
+      
+      .inventory-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="header" role="banner">
+    <div class="container inner">
+      <div class="logo">LUXURY MOTORS</div>
+      <nav class="nav" role="navigation" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="#inventory" class="active">Inventory</a>
+        <a href="#services">Services</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="button" href="#contact">Schedule Viewing</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Inventory Header -->
+    <section class="inventory-header" role="region" aria-label="Inventory Header">
+      <div class="container">
+        <h1>Premium Inventory</h1>
+        <p>Discover our curated collection of hand-inspected luxury vehicles from the world's most prestigious brands.</p>
+      </div>
+    </section>
+
+    <!-- Filter Bar -->
+    <section class="container" role="region" aria-label="Filters">
+      <div class="filter-bar">
+        <div class="filter-group">
+          <span class="filter-label">Brand:</span>
+          <select class="filter-select">
+            <option value="all">All Brands</option>
+            <option value="porsche">Porsche</option>
+            <option value="bmw">BMW</option>
+            <option value="mercedes">Mercedes-Benz</option>
+            <option value="audi">Audi</option>
+            <option value="ferrari">Ferrari</option>
+            <option value="lamborghini">Lamborghini</option>
+            <option value="bentley">Bentley</option>
+            <option value="rolls-royce">Rolls-Royce</option>
+          </select>
+        </div>
+        
+        <div class="filter-group">
+          <span class="filter-label">Price:</span>
+          <select class="filter-select">
+            <option value="all">Any Price</option>
+            <option value="0-50000">Under ₹50,000</option>
+            <option value="50000-100000">₹50,000 - ₹100,000</option>
+            <option value="100000-200000">₹100,000 - ₹200,000</option>
+            <option value="200000-500000">₹200,000 - ₹500,000</option>
+            <option value="500000+">₹500,000+</option>
+          </select>
+        </div>
+        
+        <div class="filter-group">
+          <span class="filter-label">Year:</span>
+          <select class="filter-select">
+            <option value="all">Any Year</option>
+            <option value="2023">2023</option>
+            <option value="2022">2022</option>
+            <option value="2021">2021</option>
+            <option value="2020">2020</option>
+            <option value="2019">2019</option>
+            <option value="2018">2018</option>
+          </select>
+        </div>
+        
+        <div class="search-box">
+          <input type="text" class="search-input" placeholder="Search by model...">
+          <button class="search-btn">Search</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Inventory Grid -->
+    <section class="container" role="region" aria-label="Vehicle Inventory">
+      <div class="results-count" id="results-count"></div>
+      <div class="inventory-grid" id="inventory-grid">
+        <!-- Vehicle cards will be rendered here by JS -->
+      </div>
+      <div class="pagination" role="navigation" aria-label="Pagination" id="pagination">
+        <!-- Pagination will be rendered by JS if needed -->
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="cols">
+        <div>
+          <div class="logo">LUXURY MOTORS</div>
+          <p class="text-muted">Your premier destination for certified pre-owned luxury vehicles. Excellence in every detail.</p>
+        </div>
+        <div>
+          <h4>Inventory</h4>
+          <p class="text-muted">Porsche • Mercedes • BMW • Audi • Bentley</p>
+        </div>
+        <div>
+          <h4>Services</h4>
+          <p class="text-muted">Inspection • Financing • Warranty • Concierge</p>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <p class="text-muted">info@luxurymotors.example</p>
+          <p class="text-muted">+1 (555) 123-4567</p>
+        </div>
+      </div>
+
+      <div style="border-top:1px solid rgba(255,255,255,0.04); margin-top:20px; padding-top:18px; margin-bottom:18px;">
+        <p class="center text-muted" style="margin:0">© 2024 Luxury Motors. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

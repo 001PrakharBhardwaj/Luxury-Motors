@@ -1,0 +1,63 @@
+{{!-- Main content for the homepage --}}
+<main>
+    <!-- HERO Section -->
+    <section class="hero" role="region" aria-label="Hero">
+        <div class="bg"><img src="https://s1.dmcdn.net/v/Pf5Xa1X-59WMhh-24/x1080" alt="Hero car image"></div>
+        <div class="overlay"></div>
+        <div class="content container">
+            <div class="left">
+                <h1 class="hero-title-2">Premium Luxury<br/>Vehicles</h1>
+                <p class="lead-2">Discover our curated collection of the world's finest pre-owned luxury automobiles...</p>
+                <div class="actions-2">
+                    <a class="button-2" href="/inventory">View Inventory</a>
+                    <a class="button-outline-2" href="#contact">Book Consultation</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Vehicles -->
+    <section id="inventory" class="section" aria-labelledby="inventory-title">
+        <div class="container">
+            <div class="section-title center">
+                <h2 id="inventory-title">Featured Collection</h2>
+                <p class="lead-center">Hand-picked premium vehicles from the world's most prestigious brands.</p>
+            </div>
+            <div class="grid cols-3 inventory-grid">
+                {{#each featuredVehicles}}
+                <article class="card inventory-card">
+                    <div class="imgwrap"><img src="{{this.image}}" alt="{{this.brand}} {{this.model}}"></div>
+                    <div class="inventory-card-content">
+                        <div class="inventory-card-header">
+                            <span class="inventory-title">{{this.brand}} {{this.model}}</span>
+                            <span class="inventory-year">{{this.year}}</span>
+                        </div>
+                        <div class="inventory-price">{{this.priceDisplay}}</div>
+                        <div class="inventory-specs">
+                            <div><span class="spec-label">Mileage</span><span class="spec-value">{{this.mileage}}</span></div>
+                            <div><span class="spec-label">Fuel</span><span class="spec-value">{{this.fuel}}</span></div>
+                            <div><span class="spec-label">Transmission</span><span class="spec-value">{{this.transmission}}</span></div>
+                        </div>
+                    </div>
+                </article>
+                {{/each}}
+            </div>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="section" aria-labelledby="services-title">
+        <div class="container">
+            <h2 class="services-title" id="services-title">Premium Services</h2>
+            <div class="center-grid services-grid">
+                {{#each services}}
+                <div class="card">
+                    <div style="font-size:36px; margin-bottom:10px;">{{this.icon}}</div>
+                    <h3>{{this.title}}</h3>
+                    <p class="text-muted">{{this.desc}}</p>
+                </div>
+                {{/each}}
+            </div>
+        </div>
+    </section>
+</main>

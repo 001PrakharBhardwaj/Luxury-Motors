@@ -1,0 +1,30 @@
+<main>
+    <section class="inventory-header" role="region" aria-label="Inventory Header">
+        <div class="container">
+            <h1>Premium Inventory</h1>
+            <p>Discover our curated collection of hand-inspected luxury vehicles.</p>
+        </div>
+    </section>
+
+    <section class="container" role="region" aria-label="Vehicle Inventory">
+        <div class="inventory-grid">
+            {{#each vehicles}}
+            <article class="inventory-card">
+                <div class="imgwrap"><img src="{{this.image}}" alt="{{this.brand}} {{this.model}}"></div>
+                <div class="inventory-card-content">
+                    <div class="inventory-card-header">
+                        <span class="inventory-title">{{this.brand}} {{this.model}}</span>
+                        <span class="inventory-year">{{this.year}}</span>
+                    </div>
+                    <div class="inventory-price">{{this.priceDisplay}}</div>
+                    <div class="inventory-specs">
+                        <div><span class="spec-label">Mileage</span><span class="spec-value">{{this.mileage}}</span></div>
+                        <div><span class="spec-label">Fuel</span><span class="spec-value">{{this.fuel}}</span></div>
+                        <div><span class="spec-label">Transmission</span><span class="spec-value">{{this.transmission}}</span></div>
+                    </div>
+                </div>
+            </article>
+            {{/each}}
+        </div>
+    </section>
+</main>
