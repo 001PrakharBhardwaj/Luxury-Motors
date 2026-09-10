@@ -18,7 +18,8 @@ The project demonstrates the implementation of a complete web application using 
 
 ---
 
-## Website Preview<img width="1280" height="728" alt="homepage" src="https://github.com/user-attachments/assets/1c852fe6-a296-46b4-b104-9b098327df93" />
+## Website Preview
+<img width="1280" height="728" alt="homepage" src="https://github.com/user-attachments/assets/1c852fe6-a296-46b4-b104-9b098327df93" />
 <img width="1280" height="729" alt="inventory" src="https://github.com/user-attachments/assets/0c6a3039-34af-49c6-83dc-c1779ee0ce58" />
 <img width="1280" height="730" alt="inv2" src="https://github.com/user-attachments/assets/c7446256-7073-4747-a00b-61acd8c6ee2b" />
 <img width="1280" height="729" alt="1766064346754" src="https://github.com/user-attachments/assets/03fb752e-087c-4a9d-b722-101e49fe9d5d" />
